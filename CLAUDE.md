@@ -90,3 +90,19 @@ Only `OPENAI_API_KEY` is strictly required to test the pipeline (or any other LL
 ## v2/ folder
 
 `v2/` is an in-progress quant rebuild (see `v2/README.md`). It uses the **same** Financial Datasets API as the sole data provider, so it inherits the same free-tier constraint. It is not yet wired up to a CLI — there's no end-to-end entry point, only the data client and building blocks.
+
+## Sleep protection for long-running work
+
+This machine (Linux/GNOME) suspends on idle, which silently kills hours-long
+terminal work — backtests, model training, scrapers, data ingestion, builds.
+**Before starting any command expected to run more than a few minutes, wrap it so
+the laptop stays awake until the command exits:**
+
+```bash
+systemd-inhibit --what=sleep:idle --why="ai-hedge-fund: <what's running>" <command>
+```
+
+- The inhibitor lives exactly as long as the wrapped process — no lasting system
+  change, nothing to undo.
+- For background runs, keep the wrapped process alive (the lock drops when it ends).
+- Check what's currently holding the machine awake: `systemd-inhibit --list`.
