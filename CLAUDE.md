@@ -1,4 +1,6 @@
-# CLAUDE.md
+# AI Hedge Fund — Agent Instructions
+
+**Synchronization rule:** `CLAUDE.md` and `AGENTS.md` must remain byte-for-byte identical. After every update to either file, immediately synchronize the other and verify that the two files still match exactly.
 
 Notes for running this project that aren't obvious from the README.
 
