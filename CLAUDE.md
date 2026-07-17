@@ -111,16 +111,15 @@ systemd-inhibit --what=sleep:idle --why="ai-hedge-fund: <what's running>" <comma
 
 ## Syncing the brain tracker
 
-> **After shipping a feature here:** sync the brain tracker — the Trello **"Main"**
-> board is the cross-project source of truth.
+> **After shipping a feature here:** sync the brain tracker — the Jira **"Brain"**
+> board (`BRAIN` at devjq.atlassian.net) is the cross-project source of truth.
 >
 > - Update `~/Documents/Code/brain/projects/ai-hedge-fund.md` (Recent updates + Current
 >   focus if it moved).
-> - From a brain session, move the matching Trello card:
->   `brain/scripts/trello.sh finish "<title>" --yes` on ship (or `ready` /
->   `process` for in-flight work).
-> - Log progress with `brain/scripts/trello.sh comment "<title>" "..."` as work
+> - From a brain session, move the matching Jira issue:
+>   `brain/scripts/jira.sh finish "<title>"` on ship (or `ready` / `start` for
+>   in-flight work).
+> - Log progress with `brain/scripts/jira.sh comment "<title>" "..."` as work
 >   moves along.
-> - If the work clears or creates a dependency, set the `Blocked by: <card>` line
->   in the affected card's description (`brain/scripts/trello.sh deps` shows
->   what's blocked).
+> - If the work clears or creates a dependency, use `brain/scripts/jira.sh block
+>   "<blocked>" --by "<blocker>"` (`jira.sh deps` shows what's blocked).
